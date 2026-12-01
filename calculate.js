@@ -1,4 +1,5 @@
 import { RLP, keccak256 } from './vendor.min.js';
+/** @import { Block, BlockHashResult } from './types.js'; */
 
 /**
  * Returns a 4-byte big-endian representation of a given number.
@@ -13,7 +14,18 @@ function arrBE(n) {
   return new Uint8Array(v.buffer);
 }
 
-// Calculate the header, RLP-encoded header, and Keccak-256 hash of RLP
+/**
+ * Calculates an EVM-compatible block header, its RLP encoding, and its
+ * Keccak-256 block hash.
+ *
+ * The header layout is determined dynamically from the fields present in
+ * {@link Block}. This allows the function to support Ethereum across
+ * multiple hard forks as well as compatible EVM chains that extend the block
+ * header format.
+ *
+ * @param {Block} block Block header fields.
+ * @returns {BlockHashResult}
+ */
 function calculate(block) {
   // Header fields available at genesis
   let header = [
